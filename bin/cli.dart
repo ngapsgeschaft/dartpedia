@@ -5,6 +5,8 @@ void main(List<String> arguments) {
     printUsage();
   } else if (arguments.first == 'version') {
     print('Dartpedia CLI version $version');
+  } else if (arguments.first == 'search') {
+    print('Search command recognized!');
   } else {
     printUsage();
   }
@@ -12,6 +14,6 @@ void main(List<String> arguments) {
 
 void printUsage() {
   print(
-    "The following commands are valid: 'help', 'version´, 'search <ARTICLE-TITLE>'",
+    "The following commands are valid: 'help', 'version', 'search <ARTICLE-TITLE>'",
   );
 }
