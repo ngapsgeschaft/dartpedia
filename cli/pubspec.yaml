@@ -11,6 +11,8 @@ environment:
 dependencies:
   path: ^1.9.0
   http: ^1.4.0
+  command_runner:
+    path: ../command_runner
 
 dev_dependencies:
   lints: ^6.0.0
