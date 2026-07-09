@@ -8,7 +8,7 @@ void main(List<String> arguments) {
     printUsage();
   } else if (arguments.first == 'version') {
     print('Dartpedia CLI version $version');
-  } else if (arguments.first == 'search') {
+  } else if (arguments.first == 'wikipedia') {
     final inputArgs = arguments.length > 1 ? arguments.sublist(1) : null;
     searchWikipedia(inputArgs);
   } else {
@@ -27,7 +27,7 @@ Future<String> getWikipediaArticle(String articleTitle) async {
     return response.body;
   }
 
-  return 'Error: Failed to fetch article $articleTitle. Status code: ${response.statusCode}';
+  return 'Error: Failed to fetch article "$articleTitle". Status code: ${response.statusCode}';
 }
 
 void searchWikipedia(List<String>? arguments) async {
