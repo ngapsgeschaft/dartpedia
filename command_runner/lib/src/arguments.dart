@@ -16,3 +16,38 @@ abstract class Argument {
   // A string showing how to use the argument.
   String get usage;
 }
+
+class Option extends Argument {
+  Option(
+    this.name, {
+    required this.type,
+    this.help,
+    this.abbr,
+    this.defaultValue,
+    this.valueHelp,
+  });
+
+  @override
+  final String name;
+
+  final OptionType type;
+
+  @override
+  final String? help;
+
+  final String? abbr;
+
+  @override
+  final Object? defaultValue;
+
+  @override
+  final String? valueHelp;
+
+  @override
+  String get usage {
+    if (abbr != null) {
+      return '-$abbr, --$name: $help';
+    }
+    return '--$name: $help';
+  }
+}
