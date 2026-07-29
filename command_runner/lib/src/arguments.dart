@@ -78,4 +78,17 @@ abstract class Command extends Argument {
 
   UnmodifiableSetView<Option> get options =>
       UnmodifiableSetView(_options.toSet());
+
+  void addFlag(String name, {String? help, String? abbr, String? valueHelp}) {
+    _options.add(
+      Option(
+        name,
+        type: OptionType.flag,
+        help: help,
+        abbr: abbr,
+        valueHelp: valueHelp,
+        defaultValue: false,
+      ),
+    );
+  }
 }
