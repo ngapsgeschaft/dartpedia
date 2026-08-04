@@ -11,7 +11,7 @@ class CommandRunner {
   /// Runs the command-line application logic with the given arguments.
   Future<void> run(List<String> input) async {
     final ArgResults results = parse(input);
-    if (results.command == null) {
+    if (results.command != null) {
       Object? output = await results.command!.run(results);
       print(output.toString());
     }
