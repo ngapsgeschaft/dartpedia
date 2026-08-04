@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:collection';
 import '../command_runner.dart';
 
@@ -110,6 +111,8 @@ abstract class Command extends Argument {
       ),
     );
   }
+
+  FutureOr<Object?> run(ArgResults args);
 }
 
 class ArgResults {
