@@ -1,12 +1,17 @@
+import 'dart:async';
 import 'dart:collection';
 import 'dart:io';
 import 'arguments.dart';
 
 class CommandRunner {
+  CommandRunner({this.onError});
+
   final Map<String, Command> _commands = <String, Command>{};
 
   UnmodifiableSetView<Command> get commands =>
       UnmodifiableSetView<Command>(<Command>{..._commands.values});
+
+  FutureOr<void> Function(Object)? onError;
 
   /// Runs the command-line application logic with the given arguments.
   Future<void> run(List<String> input) async {
