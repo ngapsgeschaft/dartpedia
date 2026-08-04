@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:collection';
 import 'dart:io';
+
+import 'exceptions.dart';
 import 'arguments.dart';
 
 class CommandRunner {
@@ -37,7 +39,19 @@ class CommandRunner {
 
   ArgResults parse(List<String> input) {
     var results = ArgResults();
-    results.command = _commands[input.first];
+    if (input.isEmpty) return results;
+
+    if (_commands.containsKey(input.first)) {
+      results.command = _commands[input.first];
+      input = input.sublist(1);
+    } else {
+      throw ArgumentException(
+        'The first word of input must be a command.',
+        null,
+        input.first,
+      );
+    }
+
     return results;
   }
 
